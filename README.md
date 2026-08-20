@@ -100,6 +100,10 @@ Invoke:
 - Repository-specific instructions override generic workflow defaults.
 - Commit behavior is owned by the repository's outer workflow.
 
+## Design notes
+
+See [`ENHANCEMENTS.md`](ENHANCEMENTS.md) for the design extensions layered around the core attack/build workflow and the reasons for them.
+
 ## Repository layout
 
 ```text
