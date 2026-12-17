@@ -160,4 +160,8 @@ evidence-backed result
 - no project-specific paths, commands, or domain rules;
 - no automatic commit, deployment, migration, or live-service operation.
 
-The result is two separate Prime Agent skills with a narrow handoff: `attack` validates what should be built, and `build` proves what was actually built.
+## Independent verification
+
+`verify` provides a separate entry point for existing work, including changes made outside Prime Agent. It can reuse acceptance criteria from `attack` and inspect evidence from `build`. It checks target identity and reports gaps explicitly so a successful check on another revision cannot establish readiness.
+
+The original two-step workflow remains complete on its own. Run `verify` when you need an independent verdict without a fix pass.
