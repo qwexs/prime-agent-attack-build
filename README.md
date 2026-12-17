@@ -11,8 +11,7 @@ They are repository-neutral. Each skill reads the current project's own instruct
 ## Requirements
 
 - [Prime Agent CLI](https://github.com/PrimeIntellect-ai/prime-agent)
-- For `attack` and `build`, RLM subagents available through `rlm(...)`
-- `agent_message` for child-to-parent reports
+- For `attack` and `build`, RLM subagents through `rlm(...)` and `agent_message` for child-to-parent reports
 
 The target runtime is Prime Agent. The skills are not Cursor plugins or standalone command-line programs.
 
@@ -43,16 +42,29 @@ ln -s "$PWD/skills/build" "$HOME/.agents/skills/build"
 ln -s "$PWD/skills/verify" "$HOME/.agents/skills/verify"
 ```
 
-The preflight checks all three destinations before creating either link, including dangling symlinks. Move or remove an existing installation only after reviewing it.
+The preflight checks all three destinations before creating any link, including dangling symlinks. Move or remove an existing installation only after reviewing it.
 
 Run `/reload` in an existing interactive session. New sessions discover the skills automatically.
+
+### Upgrade from two skills
+
+If you already linked both original skills, add only the new link from the repository root and run `/reload`.
+
+```bash
+dst="$HOME/.agents/skills/verify"
+if [ ! -e "$dst" ] && [ ! -L "$dst" ]; then
+  ln -s "$PWD/skills/verify" "$dst"
+else
+  printf 'Destination already exists: %s\n' "$dst" >&2
+fi
+```
 
 ### One-session loading
 
 You can also pass the skill directories explicitly:
 
 ```bash
-prime-agent   --skill "$PWD/skills/attack"   --skill "$PWD/skills/build"   --skill "$PWD/skills/verify"
+prime-agent --skill "$PWD/skills/attack" --skill "$PWD/skills/build" --skill "$PWD/skills/verify"
 ```
 
 ## Workflow
@@ -96,24 +108,12 @@ Invoke:
 ### 3. Verify existing work independently (optional)
 
 ```text
-/skill:verify
-Check the current diff against the requirement that revoked users lose access after reload.
+/skill:verify Check the current diff against the requirement that revoked users lose access after reload.
 ```
 
 Run this directly on existing work or after a handoff. No prior plan, build session, or project-specific configuration is required. For the example above, a passing type check alone leaves the reload behavior unverified.
 
 The report identifies the target, maps each criterion to observed evidence, and explains missing checks. Verdicts are `PASS`, `PARTIAL`, `BLOCKED`, or `FAIL`. Verification stops before fixes. Normal `build` runs retain their own required checks.
-
-If you already linked both original skills, add only the new link from the repository root and run `/reload`.
-
-```bash
-dst="$HOME/.agents/skills/verify"
-if [ ! -e "$dst" ] && [ ! -L "$dst" ]; then
-  ln -s "$PWD/skills/verify" "$dst"
-else
-  printf 'Destination already exists: %s\n' "$dst" >&2
-fi
-```
 
 ## Design boundaries
 
