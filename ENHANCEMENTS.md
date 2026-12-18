@@ -78,7 +78,7 @@ Non-product questions are resolved from repository evidence. The user is asked o
 
 Shared state has one implementation owner. Work is delegated only when write targets are structurally disjoint.
 
-This reduces collisions between parallel agents without relying on prompt-based coordination.
+Parallel writers work in isolated copies or worktrees from the same baseline. The parent checks patch scope, integrates accepted patches one at a time, and reruns local checks. Only the integrated result can establish completion.
 
 ### 2. Verifiable implementation units
 
@@ -115,15 +115,15 @@ When `attack` supplies a critical invariant, `build` must run the corresponding 
 
 This is the main connection between the two skills: `attack` defines the safety claim, and `build` produces the implementation evidence.
 
-### 5. Independent post-implementation review
+### 5. Risk-based post-implementation review
 
-After tests and any required invariant proof, three read-only reviewers inspect:
+After tests and any required invariant proof, the parent inspects the integrated diff. Small, isolated changes with direct evidence need no additional reviewer. For larger changes, the parent assigns up to three read-only reviewers to the relevant risks:
 
 - correctness against the plan and interfaces;
 - acceptance coverage and evidence quality;
 - side effects, protected assets, shared-state collisions, and scope.
 
-Findings must be verified against the working tree. Unsubstantiated model opinions are discarded.
+Findings must be verified against the working tree. Unsubstantiated model opinions are discarded. After a fix, review normally covers only the affected dimensions.
 
 ### 6. Safer side-effect boundaries
 
@@ -146,7 +146,7 @@ build
   ├─ small verifiable implementation units
   ├─ focused native tests
   ├─ real-artifact invariant proof when required
-  └─ correctness / tests / safety review
+  └─ risk-based review of correctness, tests, and safety
   ↓
 evidence-backed result
 ```

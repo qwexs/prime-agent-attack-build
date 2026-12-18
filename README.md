@@ -98,12 +98,12 @@ Invoke:
 
 `build`:
 
-1. implements the smallest change through the existing seam;
-2. keeps one owner for shared state and delegates only disjoint writes;
-3. sequences work as verifiable units;
-4. runs the repository's focused native tests;
-5. proves any critical invariant handed off by `attack` against the implemented artifact;
-6. runs independent correctness, test, and safety reviews.
+1. implements small, verifiable changes sequentially by default;
+2. delegates independent units only in isolated workspaces with disjoint write sets;
+3. keeps shared interfaces and integration with the parent, who checks each accepted patch;
+4. runs focused native tests and any critical invariant proof from `attack` on the integrated result;
+5. reviews the diff in the parent and adds up to three independent reviewers based on risk;
+6. verifies findings and limits follow-up review to affected areas.
 
 ### 3. Verify existing work independently (optional)
 
